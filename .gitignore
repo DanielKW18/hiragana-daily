@@ -1,0 +1,8 @@
+# Local tooling config (contains machine-specific paths)
+.claude/
+# Never commit Tofugu's saved page or exported backups
+*_files/
+*Tofugu*.html
+hiragana-*.json
+desktop.ini
+Thumbs.db
