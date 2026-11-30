@@ -6,3 +6,6 @@
 hiragana-*.json
 desktop.ini
 Thumbs.db
+
+# Separate app (its own repo)
+kana-daily/
