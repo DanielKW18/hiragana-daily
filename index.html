@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ひらがな Daily has moved → かな Daily</title>
+  <meta http-equiv="refresh" content="3; url=../kana-daily/">
+  <link rel="canonical" href="../kana-daily/">
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f6f1e7; color: #1f1d1a; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; box-sizing: border-box; text-align: center; }
+    a { color: #c8432b; font-weight: 700; }
+    .k { font-size: 3rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="k">あ → あア</div>
+    <h1>ひらがな Daily is now かな Daily</h1>
+    <p>It now teaches hiragana <em>and</em> katakana. Taking you there…</p>
+    <p><a href="../kana-daily/">Open かな Daily</a></p>
+    <p><small>Your hiragana progress is still saved in this browser: かな Daily will offer to merge it.<br>
+    If you added the old app to your home screen, add the new one too and remove the old icon.</small></p>
+  </main>
+  <script>
+    // Retire the old app's offline worker so this browser stops serving the cached old version.
+    // (Saved progress in localStorage is NOT touched, so かな Daily can merge it.)
+    (async () => {
+      try {
+        const regs = (await navigator.serviceWorker?.getRegistrations()) || [];
+        await Promise.all(regs.filter((r) => r.scope.includes('/hiragana-daily/')).map((r) => r.unregister()));
+        const keys = (await caches?.keys()) || [];
+        await Promise.all(keys.filter((k) => k.startsWith('hiragana-')).map((k) => caches.delete(k)));
+      } catch (e) { /* ignore */ }
+      location.replace('../kana-daily/');
+    })();
+  </script>
+</body>
+</html>
